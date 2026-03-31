@@ -1,0 +1,179 @@
+{
+  "talents": [
+    {
+      "id": 1,
+      "name": "诸神宠爱",
+      "desc_template": "额外获得{val1}%金币",
+      "max_quality": 2,
+      "params": {
+        "gold_pct": {
+          "white": 10.0,
+          "blue": 20.0,
+          "gold": 30.0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "书香世家",
+      "desc_template": "升级所需金币减少{val1}%",
+      "max_quality": 2,
+      "params": {
+        "level_cost_reduce": {
+          "white": 20.0,
+          "blue": 30.0,
+          "gold": 40.0
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "穿越者",
+      "desc_template": "获得{val1}次回到上张地图的机会",
+      "max_quality": 2,
+      "params": {
+        "back_charges": {
+          "white": 1.0,
+          "blue": 2.0,
+          "gold": 3.0
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "君临天下",
+      "desc_template": "每次进入新地图，自身等级和所有装备均立刻升一级",
+      "max_quality": 0,
+      "params": {}
+    },
+    {
+      "id": 5,
+      "name": "命定之人",
+      "desc_template": "开局随机获得{val1}张塔罗牌",
+      "max_quality": 2,
+      "params": {
+        "tarot_count": {
+          "white": 1.0,
+          "blue": 2.0,
+          "gold": 3.0
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "无法定义",
+      "desc_template": "每次攻击有{val1}%概率令对方某一个标签退化一级",
+      "max_quality": 2,
+      "params": {
+        "degrade_chance": {
+          "white": 10.0,
+          "blue": 20.0,
+          "gold": 30.0
+        }
+      }
+    },
+    {
+      "id": 7,
+      "name": "死战不退",
+      "desc_template": "无法主动选择防御和洞察，攻击力提升{val1}%",
+      "max_quality": 2,
+      "params": {
+        "atk_boost_pct": {
+          "white": 10.0,
+          "blue": 20.0,
+          "gold": 30.0
+        }
+      }
+    },
+    {
+      "id": 8,
+      "name": "举棋不定",
+      "desc_template": "50%概率随机变成另一种决策，额外造成{val1}%攻击力伤害",
+      "max_quality": 2,
+      "params": {
+        "extra_dmg_pct": {
+          "white": 30.0,
+          "blue": 40.0,
+          "gold": 50.0
+        }
+      }
+    },
+    {
+      "id": 9,
+      "name": "魔法少女",
+      "desc_template": "洞察永久提高{val1}攻/{val2}防/10生命，无法主动升级武器",
+      "max_quality": 2,
+      "params": {
+        "atk_per_inspect": {
+          "white": 2.0,
+          "blue": 3.0,
+          "gold": 4.0
+        },
+        "def_per_inspect": {
+          "white": 1.0,
+          "blue": 1.0,
+          "gold": 1.0
+        },
+        "hp_per_inspect": {
+          "white": 10.0,
+          "blue": 15.0,
+          "gold": 20.0
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "玉玉症",
+      "desc_template": "每次决策损失{val1}%生命，每损失100生命提高1防御和1金币",
+      "max_quality": 2,
+      "params": {
+        "hp_loss_pct": {
+          "white": 3.0,
+          "blue": 4.0,
+          "gold": 5.0
+        }
+      }
+    },
+    {
+      "id": 11,
+      "name": "剑心通明",
+      "desc_template": "金币减少{val1}%，获得{val2}%暴击率和暴击伤害，暴击永久+2攻",
+      "max_quality": 2,
+      "params": {
+        "gold_reduce_pct": {
+          "white": 10.0,
+          "blue": 15.0,
+          "gold": 20.0
+        },
+        "crit_stats_pct": {
+          "white": 12.0,
+          "blue": 15.0,
+          "gold": 18.0
+        }
+      }
+    },
+    {
+      "id": 12,
+      "name": "身残志坚",
+      "desc_template": "攻防减少{val1}%，武器等级每级+{val2}%攻击，护甲每级+{val3}%防御",
+      "max_quality": 2,
+      "params": {
+        "stat_reduce_pct": {
+          "white": 20.0,
+          "blue": 30.0,
+          "gold": 40.0
+        },
+        "weapon_bonus_pct": {
+          "white": 1.0,
+          "blue": 1.5,
+          "gold": 2.0
+        },
+        "armor_bonus_pct": {
+          "white": 1.0,
+          "blue": 1.5,
+          "gold": 2.0
+        }
+      }
+    }
+  ]
+}

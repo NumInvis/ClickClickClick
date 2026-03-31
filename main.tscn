@@ -1,0 +1,600 @@
+[gd_scene load_steps=12 format=3 uid="uid://5jcdvbfjirqm"]
+
+[ext_resource type="Script" uid="uid://cb2mhyb6tf7ft" path="res://main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://cg03i7ma0vv7a" path="res://scripts/systems/battle_simulator.gd" id="2_battle"]
+[ext_resource type="Script" uid="uid://dosisy6fe4el" path="res://scripts/systems/equipment_system.gd" id="3_equip"]
+[ext_resource type="Script" uid="uid://bo6tphqbuc0st" path="res://scripts/systems/data_manager.gd" id="5_data"]
+[ext_resource type="Script" path="res://scripts/systems/map_system.gd" id="6_map"]
+[ext_resource type="Script" path="res://scripts/systems/tarot_system.gd" id="7_tarot"]
+[ext_resource type="Script" path="res://scripts/systems/tag_system.gd" id="8_tag"]
+[ext_resource type="Script" path="res://scripts/managers/game_manager.gd" id="9_gm"]
+[ext_resource type="Script" path="res://scripts/managers/ui_manager.gd" id="10_ui"]
+[ext_resource type="Script" path="res://scripts/systems/talent_system.gd" id="11_talent"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_terminal"]
+bg_color = Color(0.12, 0.14, 0.18, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.45, 0.55, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.2, 0.22, 0.28, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.55, 0.65, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_right = 0
+corner_radius_bottom_left = 0
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.09, 0.11, 1)
+
+[node name="MainContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="HeaderBar" type="HBoxContainer" parent="MainContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="MainContainer/HeaderBar"]
+layout_mode = 2
+text = "[ 纯粹数值 ]"
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.6, 0.75, 0.95, 1)
+
+[node name="Spacer" type="Control" parent="MainContainer/HeaderBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MapLabel" type="Label" parent="MainContainer/HeaderBar"]
+layout_mode = 2
+text = "地图:柳镇"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.7, 0.75, 0.85, 1)
+
+[node name="GoldLabel" type="Label" parent="MainContainer/HeaderBar"]
+layout_mode = 2
+text = "金:0"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1.0, 0.8, 0.35, 1)
+
+[node name="KillLabel" type="Label" parent="MainContainer/HeaderBar"]
+layout_mode = 2
+text = "杀:0"
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.95, 0.5, 0.5, 1)
+
+[node name="TopSection" type="HBoxContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+theme_override_constants/separation = 8
+
+[node name="PlayerPanel" type="PanelContainer" parent="MainContainer/TopSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_terminal")
+
+[node name="VBox" type="VBoxContainer" parent="MainContainer/TopSection/PlayerPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="MainContainer/TopSection/PlayerPanel/VBox"]
+layout_mode = 2
+text = "> 勇者状态"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.4, 0.9, 0.4, 1)
+
+[node name="PlayerInfo" type="Label" parent="MainContainer/TopSection/PlayerPanel/VBox"]
+layout_mode = 2
+text = "Lv.1 战力:0"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.8, 0.9, 0.8, 1)
+
+[node name="PlayerStats" type="RichTextLabel" parent="MainContainer/TopSection/PlayerPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = false
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="HpBar" type="ProgressBar" parent="MainContainer/TopSection/PlayerPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 20)
+value = 100.0
+show_percentage = false
+theme_override_styles/fill = SubResource("StyleBoxFlat_button")
+
+[node name="HpText" type="Label" parent="MainContainer/TopSection/PlayerPanel/VBox"]
+layout_mode = 2
+text = "HP: 100/100"
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.6, 0.9, 0.6, 1)
+
+[node name="BattlePanel" type="PanelContainer" parent="MainContainer/TopSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_terminal")
+
+[node name="VBox" type="VBoxContainer" parent="MainContainer/TopSection/BattlePanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="MainContainer/TopSection/BattlePanel/VBox"]
+layout_mode = 2
+text = "> 战斗记录"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.9, 0.8, 0.4, 1)
+
+[node name="BattleLog" type="RichTextLabel" parent="MainContainer/TopSection/BattlePanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="MonsterPanel" type="PanelContainer" parent="MainContainer/TopSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_terminal")
+
+[node name="VBox" type="VBoxContainer" parent="MainContainer/TopSection/MonsterPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="MainContainer/TopSection/MonsterPanel/VBox"]
+layout_mode = 2
+text = "> 敌人情报"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.9, 0.5, 0.5, 1)
+
+[node name="MonsterInfo" type="Label" parent="MainContainer/TopSection/MonsterPanel/VBox"]
+layout_mode = 2
+text = "Lv.1"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.9, 0.8, 0.8, 1)
+
+[node name="MonsterStats" type="RichTextLabel" parent="MainContainer/TopSection/MonsterPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = false
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="HpBar" type="ProgressBar" parent="MainContainer/TopSection/MonsterPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 20)
+value = 100.0
+show_percentage = false
+theme_override_styles/fill = SubResource("StyleBoxFlat_button")
+
+[node name="HpText" type="Label" parent="MainContainer/TopSection/MonsterPanel/VBox"]
+layout_mode = 2
+text = "HP: 100/100"
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.9, 0.6, 0.6, 1)
+
+[node name="TagsLabel" type="RichTextLabel" parent="MainContainer/TopSection/MonsterPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 40)
+bbcode_enabled = true
+scroll_active = false
+theme_override_font_sizes/normal_font_size = 11
+
+[node name="MapProgress" type="Label" parent="MainContainer/TopSection/MonsterPanel/VBox"]
+layout_mode = 2
+text = "进度: 0/9"
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.6, 0.7, 0.6, 1)
+
+[node name="BossBtn" type="Button" parent="MainContainer/TopSection/MonsterPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+visible = false
+text = "[ 挑战首领 ]"
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(1.0, 0.6, 0.2, 1)
+
+[node name="BackMapBtn" type="Button" parent="MainContainer/TopSection/MonsterPanel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 32)
+visible = false
+text = "[ 返回地图 ]"
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(0.5, 0.7, 0.9, 1)
+
+[node name="BottomSection" type="HBoxContainer" parent="MainContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 200)
+theme_override_constants/separation = 8
+
+[node name="EquipmentPanel" type="PanelContainer" parent="MainContainer/BottomSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_terminal")
+
+[node name="VBox" type="VBoxContainer" parent="MainContainer/BottomSection/EquipmentPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Header" type="Label" parent="MainContainer/BottomSection/EquipmentPanel/VBox"]
+layout_mode = 2
+text = "> 装备强化"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.4, 0.7, 0.9, 1)
+
+[node name="EquipmentGrid" type="GridContainer" parent="MainContainer/BottomSection/EquipmentPanel/VBox"]
+layout_mode = 2
+columns = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="WeaponInfo" type="RichTextLabel" parent="MainContainer/BottomSection/EquipmentPanel/VBox/EquipmentGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(180, 0)
+bbcode_enabled = true
+scroll_active = false
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="EnhanceWeaponBtn" type="Button" parent="MainContainer/BottomSection/EquipmentPanel/VBox/EquipmentGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(70, 36)
+text = "强化"
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(0.5, 0.9, 0.5, 1)
+
+[node name="EnhanceWeapon10Btn" type="Button" parent="MainContainer/BottomSection/EquipmentPanel/VBox/EquipmentGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(70, 36)
+text = "强x10"
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(0.6, 0.85, 0.4, 1)
+
+[node name="ArmorInfo" type="RichTextLabel" parent="MainContainer/BottomSection/EquipmentPanel/VBox/EquipmentGrid"]
+layout_mode = 2
+bbcode_enabled = true
+scroll_active = false
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="EnhanceArmorBtn" type="Button" parent="MainContainer/BottomSection/EquipmentPanel/VBox/EquipmentGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(70, 36)
+text = "强化"
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(0.5, 0.9, 0.5, 1)
+
+[node name="EnhanceArmor10Btn" type="Button" parent="MainContainer/BottomSection/EquipmentPanel/VBox/EquipmentGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(70, 36)
+text = "强x10"
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(0.6, 0.85, 0.4, 1)
+
+[node name="AccessoryInfo" type="RichTextLabel" parent="MainContainer/BottomSection/EquipmentPanel/VBox/EquipmentGrid"]
+layout_mode = 2
+bbcode_enabled = true
+scroll_active = false
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="EnhanceAccessoryBtn" type="Button" parent="MainContainer/BottomSection/EquipmentPanel/VBox/EquipmentGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(70, 36)
+text = "强化"
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(0.5, 0.9, 0.5, 1)
+
+[node name="EnhanceAccessory10Btn" type="Button" parent="MainContainer/BottomSection/EquipmentPanel/VBox/EquipmentGrid"]
+layout_mode = 2
+custom_minimum_size = Vector2(70, 36)
+text = "强x10"
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(0.6, 0.85, 0.4, 1)
+
+[node name="UpgradeRow" type="HBoxContainer" parent="MainContainer/BottomSection/EquipmentPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="UpgradeInfo" type="RichTextLabel" parent="MainContainer/BottomSection/EquipmentPanel/VBox/UpgradeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+scroll_active = false
+theme_override_font_sizes/normal_font_size = 12
+
+[node name="UpgradeLevelBtn" type="Button" parent="MainContainer/BottomSection/EquipmentPanel/VBox/UpgradeRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 40)
+text = "升级"
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(1.0, 0.85, 0.3, 1)
+
+[node name="Upgrade10Btn" type="Button" parent="MainContainer/BottomSection/EquipmentPanel/VBox/UpgradeRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(100, 40)
+text = "升10级"
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(1.0, 0.75, 0.2, 1)
+
+[node name="TarotPanel" type="PanelContainer" parent="MainContainer/BottomSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_terminal")
+
+[node name="VBox" type="VBoxContainer" parent="MainContainer/BottomSection/TarotPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="Label" parent="MainContainer/BottomSection/TarotPanel/VBox"]
+layout_mode = 2
+text = "> 塔罗牌"
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.5, 0.9, 1)
+
+[node name="TarotContent" type="RichTextLabel" parent="MainContainer/BottomSection/TarotPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_active = false
+theme_override_font_sizes/normal_font_size = 11
+
+[node name="ActionSection" type="HBoxContainer" parent="MainContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 60)
+theme_override_constants/separation = 16
+
+[node name="Spacer" type="Control" parent="MainContainer/ActionSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AttackBtn" type="Button" parent="MainContainer/ActionSection"]
+layout_mode = 2
+custom_minimum_size = Vector2(140, 48)
+text = "[ 攻击 ]"
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(0.9, 0.4, 0.3, 1)
+
+[node name="DefendBtn" type="Button" parent="MainContainer/ActionSection"]
+layout_mode = 2
+custom_minimum_size = Vector2(140, 48)
+text = "[ 防御 ]"
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(0.3, 0.6, 0.9, 1)
+
+[node name="InspectBtn" type="Button" parent="MainContainer/ActionSection"]
+layout_mode = 2
+custom_minimum_size = Vector2(140, 48)
+text = "[ 洞察 ]"
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(0.7, 0.4, 0.9, 1)
+
+[node name="Spacer2" type="Control" parent="MainContainer/ActionSection"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GameOverOverlay" type="PanelContainer" parent="MainContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_terminal")
+
+[node name="CenterBox" type="CenterContainer" parent="MainContainer/GameOverOverlay"]
+layout_mode = 2
+
+[node name="GameOverLabel" type="Label" parent="MainContainer/GameOverOverlay/CenterBox"]
+layout_mode = 2
+text = "[ 战败 ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.9, 0.2, 0.2, 1)
+
+[node name="TarotOverlay" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_terminal")
+
+[node name="Center" type="CenterContainer" parent="TarotOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="TarotOverlay/Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="TarotOverlay/Center/VBox"]
+layout_mode = 2
+text = "> 塔罗牌选择"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8, 0.6, 1.0, 1)
+
+[node name="CardsBox" type="VBoxContainer" parent="TarotOverlay/Center/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Card1" type="Button" parent="TarotOverlay/Center/VBox/CardsBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(400, 64)
+text = "Card 1"
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+autowrap_mode = 3
+
+[node name="Card2" type="Button" parent="TarotOverlay/Center/VBox/CardsBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(400, 64)
+text = "Card 2"
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+autowrap_mode = 3
+
+[node name="Card3" type="Button" parent="TarotOverlay/Center/VBox/CardsBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(400, 64)
+text = "Card 3"
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+autowrap_mode = 3
+
+[node name="TalentOverlay" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_terminal")
+
+[node name="Center" type="CenterContainer" parent="TalentOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="TalentOverlay/Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="TalentOverlay/Center/VBox"]
+layout_mode = 2
+text = "> 选择你的天赋"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1.0, 0.85, 0.4, 1)
+
+[node name="Subtitle" type="Label" parent="TalentOverlay/Center/VBox"]
+layout_mode = 2
+text = "选择3个天赋开始游戏，或重新随机"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+
+[node name="TalentsBox" type="VBoxContainer" parent="TalentOverlay/Center/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Talent1" type="Button" parent="TalentOverlay/Center/VBox/TalentsBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(450, 72)
+text = "Talent 1"
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+autowrap_mode = 3
+
+[node name="Talent2" type="Button" parent="TalentOverlay/Center/VBox/TalentsBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(450, 72)
+text = "Talent 2"
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+autowrap_mode = 3
+
+[node name="Talent3" type="Button" parent="TalentOverlay/Center/VBox/TalentsBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(450, 72)
+text = "Talent 3"
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+autowrap_mode = 3
+
+[node name="Spacer" type="Control" parent="TalentOverlay/Center/VBox"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="RerollBtn" type="Button" parent="TalentOverlay/Center/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(200, 48)
+text = "[ 重新随机 ]"
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_colors/font_color = Color(0.9, 0.6, 0.3, 1)
+
+[node name="Systems" type="Node" parent="."]
+
+[node name="BattleSimulator" type="Node" parent="Systems"]
+script = ExtResource("2_battle")
+
+[node name="EquipmentSystem" type="Node" parent="Systems"]
+script = ExtResource("3_equip")
+
+[node name="DataManager" type="Node" parent="Systems"]
+script = ExtResource("5_data")
+
+[node name="MapSystem" type="Node" parent="Systems"]
+script = ExtResource("6_map")
+
+[node name="TarotSystem" type="Node" parent="Systems"]
+script = ExtResource("7_tarot")
+
+[node name="TagSystem" type="Node" parent="Systems"]
+script = ExtResource("8_tag")
+
+[node name="TalentSystem" type="Node" parent="Systems"]
+script = ExtResource("11_talent")
+
+[node name="GameManager" type="Node" parent="Systems"]
+script = ExtResource("9_gm")
+
+[node name="UIManager" type="Control" parent="Systems"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("10_ui")

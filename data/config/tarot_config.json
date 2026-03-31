@@ -1,0 +1,197 @@
+{
+  "cards": [
+    {
+      "id": 1,
+      "name": "恋人",
+      "desc_template": "获取的金币数量增加{gold_pct}%",
+      "hint_template": "恋人：金币收益×{gold_pct_mult}",
+      "params": {
+        "gold_pct": 30.0,
+        "gold_pct_mult": 1.3
+      }
+    },
+    {
+      "id": 2,
+      "name": "战车",
+      "desc_template": "获得{chariot_steal}%吸血 + {chariot_lost_pct}%已损失生命值的攻击力加成",
+      "hint_template": "战车：吸血+{chariot_steal}%，损失HP转攻击+{chariot_lost_pct}%",
+      "params": {
+        "chariot_steal": 10.0,
+        "chariot_lost_pct": 1.0
+      }
+    },
+    {
+      "id": 3,
+      "name": "死神",
+      "desc_template": "每消灭1个怪物，获得等同于当前武器等级的攻击力",
+      "hint_template": "死神：击杀+{weapon_lv}攻击",
+      "params": {
+        "death_per_kill": 1.0
+      }
+    },
+    {
+      "id": 4,
+      "name": "倒吊人",
+      "desc_template": "每消灭1个怪物，获得{hanged_hp_mult}×当前护甲等级的生命值",
+      "hint_template": "倒吊人：击杀+{hanged_hp_mult}×护甲等级生命",
+      "params": {
+        "hanged_hp_mult": 10.0
+      }
+    },
+    {
+      "id": 5,
+      "name": "审判",
+      "desc_template": "每消灭1个怪物，获得等同于当前护甲等级的暴击伤害%",
+      "hint_template": "审判：击杀+{armor_lv}%爆伤",
+      "params": {
+        "judge_per_kill": 1.0
+      }
+    },
+    {
+      "id": 6,
+      "name": "命运之轮",
+      "desc_template": "装备升级失败时，永久获得{wheel_atk}攻击力、{wheel_hp}生命值、{wheel_cd}%暴击伤害、{wheel_ignore}无视防御",
+      "hint_template": "命运之轮：强化失败+{wheel_atk}攻/{wheel_hp}血/{wheel_cd}%爆伤/{wheel_ignore}无视",
+      "params": {
+        "wheel_atk": 1.0,
+        "wheel_hp": 10.0
+      }
+    },
+    {
+      "id": 7,
+      "name": "教皇",
+      "desc_template": "攻击时，{pope_rate}%概率永久窃取对方{pope_steal_pct}%的攻击力。连续{pope_pity}次未触发时，下次必定触发",
+      "hint_template": "教皇：窃取怪物{pope_steal_pct}%攻击力（保底{pope_pity}次）",
+      "params": {
+        "pope_rate": 10.0,
+        "pope_steal_pct": 1.0
+      }
+    },
+    {
+      "id": 8,
+      "name": "月亮",
+      "desc_template": "获得等同于自身{moon_def_pct}%防御力的攻击力（实时计算）",
+      "hint_template": "月亮：防御×{moon_def_pct}%→攻击（实时）",
+      "params": {
+        "moon_def_pct": 10.0
+      }
+    },
+    {
+      "id": 9,
+      "name": "太阳",
+      "desc_template": "获得一次死亡时满血复活的机会",
+      "hint_template": "太阳：死亡时满血复活（一次）",
+      "params": {
+        "sun_revive": 1.0
+      }
+    },
+    {
+      "id": 10,
+      "name": "星星",
+      "desc_template": "随机获得其他{star_count}张塔罗牌",
+      "hint_template": "星星：额外获得{star_count}张随机塔罗牌",
+      "params": {
+        "star_count": 2.0
+      }
+    },
+    {
+      "id": 11,
+      "name": "力量",
+      "desc_template": "获得等同于{strength_cd_mult}×暴击伤害%的攻击力（实时计算）",
+      "hint_template": "力量：爆伤%×{strength_cd_mult}→攻击（实时）",
+      "params": {
+        "strength_cd_mult": 100.0
+      }
+    },
+    {
+      "id": 12,
+      "name": "正义",
+      "desc_template": "每损失{justice_per_hp}点生命值，永久获得1点攻击力",
+      "hint_template": "正义：每损失{justice_per_hp}血+1攻击",
+      "params": {
+        "justice_per_hp": 100.0
+      }
+    },
+    {
+      "id": 13,
+      "name": "世界",
+      "desc_template": "获得{world_cr}%暴击率、{world_cd}%暴击伤害、{world_atk}攻击力、{world_hp}血量",
+      "hint_template": "世界：+{world_cr}%暴击/{world_cd}%爆伤/{world_atk}攻/{world_hp}血",
+      "params": {
+        "world_cr": 10.0,
+        "world_cd": 20.0
+      }
+    },
+    {
+      "id": 14,
+      "name": "恶魔",
+      "desc_template": "立即获得{devil_hp}生命值，暴击率固定为0，但获得饰品等级×{devil_atk_per_lv}攻击力和饰品等级×{devil_ls_per_lv}%吸血（实时计算）",
+      "hint_template": "恶魔：+{devil_hp}血/暴击率清零/饰品等级×{devil_atk_per_lv}攻/×{devil_ls_per_lv}%吸血",
+      "params": {
+        "devil_hp": 1000.0,
+        "devil_atk_per_lv": 10.0
+      }
+    },
+    {
+      "id": 15,
+      "name": "愚者",
+      "desc_template": "获得等同于当前金币{fool_gold_pct}%的攻击力（实时计算）",
+      "hint_template": "愚者：金币×{fool_gold_pct}%→攻击（实时）",
+      "params": {
+        "fool_gold_pct": 1.0
+      }
+    },
+    {
+      "id": 16,
+      "name": "女祭司",
+      "desc_template": "获得{high_priestess_charges}次回到上一张地图的机会",
+      "hint_template": "女祭司：{high_priestess_charges}次回城机会",
+      "params": {
+        "high_priestess_charges": 3.0
+      }
+    },
+    {
+      "id": 17,
+      "name": "皇帝",
+      "desc_template": "获得{emperor_charges}次回到上一张地图的机会，每次死亡有{emperor_revive_pct}%概率满血复活，每次攻击有{emperor_steal_pct}%概率永久掠夺对方{emperor_steal_def}%防御力",
+      "hint_template": "皇帝：{emperor_charges}次回城/{emperor_revive_pct}%复活/{emperor_steal_pct}%掠夺{emperor_steal_def}%防",
+      "params": {
+        "emperor_charges": 1.0,
+        "emperor_revive_pct": 23.0
+      }
+    },
+    {
+      "id": 18,
+      "name": "魔术师",
+      "desc_template": "你每次洞察时，会造成{magician_dmg_pct}%攻击力的必定暴击伤害，且令对方标签退化的概率翻倍（饰品等级达到{magician_equip1}/{magician_equip2}级时升级）",
+      "hint_template": "魔术师：洞察造成{magician_dmg_pct}%攻击力暴击伤害，退化概率×{magician_degrade_mult}",
+      "params": {
+        "magician_dmg_pct": 10.0,
+        "magician_equip1": 50.0
+      }
+    },
+    {
+      "id": 19,
+      "name": "皇后",
+      "desc_template": "你每次洞察时，掠夺对方1%防御力（最高不超过自身当前防御力的{empress_cap_pct}%），且有{empress_extra_pct}%的概率使对方额外退化一个标签",
+      "hint_template": "皇后：洞察掠夺1%防御(上限自身{empress_cap_pct}%)，{empress_extra_pct}%概率额外退化标签",
+      "params": {
+        "empress_cap_pct": 5.0
+      }
+    }
+  ],
+  "extra_params": {
+    "pope_pity": 14.0,
+    "wheel_cd": 1.0,
+    "wheel_ignore": 1.0,
+    "world_atk": 30.0,
+    "world_hp": 400.0,
+    "devil_ls_per_lv": 1.0,
+    "emperor_steal_pct": 23.0,
+    "emperor_steal_def": 1.0,
+    "magician_equip2": 100.0,
+    "magician_degrade_mult": 2.0,
+    "empress_extra_pct": 50.0,
+    "endless_all_gold": 1.0
+  }
+}

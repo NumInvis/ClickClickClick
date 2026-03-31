@@ -1,0 +1,406 @@
+{
+  "tag_defs": {
+    "饕餮_0": {
+      "id": 1,
+      "name": "饕餮",
+      "quality": 0,
+      "color": "white",
+      "desc": "每回合回复X%最大生命值",
+      "param1": 0.01,
+      "param2": null,
+      "param3": null
+    },
+    "饕餮_1": {
+      "id": 2,
+      "name": "饕餮",
+      "quality": 1,
+      "color": "blue",
+      "desc": "每回合回复X%最大生命值",
+      "param1": 0.02,
+      "param2": null,
+      "param3": null
+    },
+    "饕餮_2": {
+      "id": 3,
+      "name": "饕餮",
+      "quality": 2,
+      "color": "gold",
+      "desc": "每回合回复X%最大生命值",
+      "param1": 0.05,
+      "param2": null,
+      "param3": null
+    },
+    "背水_0": {
+      "id": 4,
+      "name": "背水",
+      "quality": 0,
+      "color": "white",
+      "desc": "血量低于50%时攻击力增加X%",
+      "param1": 0.3,
+      "param2": null,
+      "param3": null
+    },
+    "背水_1": {
+      "id": 5,
+      "name": "背水",
+      "quality": 1,
+      "color": "blue",
+      "desc": "血量低于50%时攻击力增加X%",
+      "param1": 0.6,
+      "param2": null,
+      "param3": null
+    },
+    "背水_2": {
+      "id": 6,
+      "name": "背水",
+      "quality": 2,
+      "color": "gold",
+      "desc": "血量低于50%时攻击力增加X%",
+      "param1": 1.0,
+      "param2": null,
+      "param3": null
+    },
+    "强欲_0": {
+      "id": 7,
+      "name": "强欲",
+      "quality": 0,
+      "color": "white",
+      "desc": "生命值增加X%，击败后额外获得X%金币",
+      "param1": 0.2,
+      "param2": 0.2,
+      "param3": null
+    },
+    "强欲_1": {
+      "id": 8,
+      "name": "强欲",
+      "quality": 1,
+      "color": "blue",
+      "desc": "生命值增加X%，击败后额外获得X%金币",
+      "param1": 0.35,
+      "param2": 0.35,
+      "param3": null
+    },
+    "强欲_2": {
+      "id": 9,
+      "name": "强欲",
+      "quality": 2,
+      "color": "gold",
+      "desc": "生命值增加X%，击败后额外获得X%金币",
+      "param1": 0.5,
+      "param2": 0.5,
+      "param3": null
+    },
+    "狂暴_0": {
+      "id": 10,
+      "name": "狂暴",
+      "quality": 0,
+      "color": "white",
+      "desc": "反击时有X%概率额外反击一次(最多连续10次)",
+      "param1": 0.1,
+      "param2": 10.0,
+      "param3": null
+    },
+    "狂暴_1": {
+      "id": 11,
+      "name": "狂暴",
+      "quality": 1,
+      "color": "blue",
+      "desc": "反击时有X%概率额外反击一次(最多连续10次)",
+      "param1": 0.25,
+      "param2": 10.0,
+      "param3": null
+    },
+    "狂暴_2": {
+      "id": 12,
+      "name": "狂暴",
+      "quality": 2,
+      "color": "gold",
+      "desc": "反击时有X%概率额外反击一次(最多连续10次)",
+      "param1": 0.4,
+      "param2": 10.0,
+      "param3": null
+    },
+    "分裂_0": {
+      "id": 13,
+      "name": "分裂",
+      "quality": 0,
+      "color": "white",
+      "desc": "死亡时复活X次，每次血量减半",
+      "param1": 1.0,
+      "param2": null,
+      "param3": null
+    },
+    "分裂_1": {
+      "id": 14,
+      "name": "分裂",
+      "quality": 1,
+      "color": "blue",
+      "desc": "死亡时复活X次，每次血量减半",
+      "param1": 2.0,
+      "param2": null,
+      "param3": null
+    },
+    "分裂_2": {
+      "id": 15,
+      "name": "分裂",
+      "quality": 2,
+      "color": "gold",
+      "desc": "死亡时复活X次，每次血量减半",
+      "param1": 3.0,
+      "param2": null,
+      "param3": null
+    },
+    "变异_0": {
+      "id": 16,
+      "name": "变异",
+      "quality": 0,
+      "color": "white",
+      "desc": "受击时有X%概率获得随机白色标签(重复则升级)",
+      "param1": 0.05,
+      "param2": null,
+      "param3": null
+    },
+    "变异_1": {
+      "id": 17,
+      "name": "变异",
+      "quality": 1,
+      "color": "blue",
+      "desc": "受击时有X%概率获得随机白色标签(重复则升级)",
+      "param1": 0.1,
+      "param2": null,
+      "param3": null
+    },
+    "变异_2": {
+      "id": 18,
+      "name": "变异",
+      "quality": 2,
+      "color": "gold",
+      "desc": "受击时有X%概率获得随机白色标签(重复则升级)",
+      "param1": 0.15,
+      "param2": null,
+      "param3": null
+    },
+    "灵压_0": {
+      "id": 19,
+      "name": "灵压",
+      "quality": 0,
+      "color": "white",
+      "desc": "受击时若防御力>伤害，减免X%伤害并消耗等量防御力",
+      "param1": 0.3,
+      "param2": null,
+      "param3": null
+    },
+    "灵压_1": {
+      "id": 20,
+      "name": "灵压",
+      "quality": 1,
+      "color": "blue",
+      "desc": "受击时若防御力>伤害，减免X%伤害并消耗等量防御力",
+      "param1": 0.6,
+      "param2": null,
+      "param3": null
+    },
+    "灵压_2": {
+      "id": 21,
+      "name": "灵压",
+      "quality": 2,
+      "color": "gold",
+      "desc": "受击时若防御力>伤害，减免X%伤害并消耗等量防御力",
+      "param1": 0.9,
+      "param2": null,
+      "param3": null
+    },
+    "堕落_0": {
+      "id": 22,
+      "name": "堕落",
+      "quality": 0,
+      "color": "white",
+      "desc": "反击时有X%概率禁用玩家下回合一个决策；若禁洞察则自身防御+Y%",
+      "param1": 0.1,
+      "param2": 0.1,
+      "param3": null
+    },
+    "堕落_1": {
+      "id": 23,
+      "name": "堕落",
+      "quality": 1,
+      "color": "blue",
+      "desc": "反击时有X%概率禁用玩家下回合一个决策；若禁洞察则自身防御+Y%",
+      "param1": 0.25,
+      "param2": 0.2,
+      "param3": null
+    },
+    "堕落_2": {
+      "id": 24,
+      "name": "堕落",
+      "quality": 2,
+      "color": "gold",
+      "desc": "反击时有X%概率禁用玩家下回合一个决策；若禁洞察则自身防御+Y%",
+      "param1": 0.4,
+      "param2": 0.3,
+      "param3": null
+    }
+  },
+  "drop_rules": [
+    {
+      "min_level": 1,
+      "max_level": 9,
+      "is_boss": false,
+      "white_tags": "0",
+      "blue_tags": "0",
+      "gold_tags": "0"
+    },
+    {
+      "min_level": 10,
+      "max_level": 10,
+      "is_boss": true,
+      "white_tags": "2",
+      "blue_tags": "0",
+      "gold_tags": "0"
+    },
+    {
+      "min_level": 11,
+      "max_level": 19,
+      "is_boss": false,
+      "white_tags": "1-2",
+      "blue_tags": "0",
+      "gold_tags": "0"
+    },
+    {
+      "min_level": 20,
+      "max_level": 20,
+      "is_boss": true,
+      "white_tags": "2",
+      "blue_tags": "1",
+      "gold_tags": "0"
+    },
+    {
+      "min_level": 21,
+      "max_level": 29,
+      "is_boss": false,
+      "white_tags": "1-2",
+      "blue_tags": "0-1",
+      "gold_tags": "0"
+    },
+    {
+      "min_level": 30,
+      "max_level": 30,
+      "is_boss": true,
+      "white_tags": "0",
+      "blue_tags": "3",
+      "gold_tags": "0"
+    },
+    {
+      "min_level": 31,
+      "max_level": 39,
+      "is_boss": false,
+      "white_tags": "1-2",
+      "blue_tags": "1-2",
+      "gold_tags": "0"
+    },
+    {
+      "min_level": 40,
+      "max_level": 40,
+      "is_boss": true,
+      "white_tags": "0",
+      "blue_tags": "4",
+      "gold_tags": "0"
+    },
+    {
+      "min_level": 41,
+      "max_level": 49,
+      "is_boss": false,
+      "white_tags": "0-1",
+      "blue_tags": "1-3",
+      "gold_tags": "0"
+    },
+    {
+      "min_level": 50,
+      "max_level": 50,
+      "is_boss": true,
+      "white_tags": "0",
+      "blue_tags": "3",
+      "gold_tags": "1"
+    },
+    {
+      "min_level": 51,
+      "max_level": 59,
+      "is_boss": false,
+      "white_tags": "0-1",
+      "blue_tags": "2-3",
+      "gold_tags": "0"
+    },
+    {
+      "min_level": 60,
+      "max_level": 60,
+      "is_boss": true,
+      "white_tags": "0",
+      "blue_tags": "2",
+      "gold_tags": "2"
+    },
+    {
+      "min_level": 61,
+      "max_level": 69,
+      "is_boss": false,
+      "white_tags": "1",
+      "blue_tags": "2-4",
+      "gold_tags": "0-1"
+    },
+    {
+      "min_level": 70,
+      "max_level": 70,
+      "is_boss": true,
+      "white_tags": "1",
+      "blue_tags": "2",
+      "gold_tags": "3"
+    },
+    {
+      "min_level": 71,
+      "max_level": 79,
+      "is_boss": false,
+      "white_tags": "1",
+      "blue_tags": "1-3",
+      "gold_tags": "1-2"
+    },
+    {
+      "min_level": 80,
+      "max_level": 80,
+      "is_boss": true,
+      "white_tags": "1",
+      "blue_tags": "2",
+      "gold_tags": "4"
+    },
+    {
+      "min_level": 81,
+      "max_level": 89,
+      "is_boss": false,
+      "white_tags": "1",
+      "blue_tags": "0-2",
+      "gold_tags": "2-3"
+    },
+    {
+      "min_level": 90,
+      "max_level": 90,
+      "is_boss": true,
+      "white_tags": "1",
+      "blue_tags": "2",
+      "gold_tags": "4"
+    },
+    {
+      "min_level": 91,
+      "max_level": 99,
+      "is_boss": false,
+      "white_tags": "1",
+      "blue_tags": "0-1",
+      "gold_tags": "3-4"
+    },
+    {
+      "min_level": 100,
+      "max_level": 100,
+      "is_boss": true,
+      "white_tags": "1",
+      "blue_tags": "4",
+      "gold_tags": "4"
+    }
+  ]
+}

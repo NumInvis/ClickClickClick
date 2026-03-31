@@ -1,0 +1,25 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# 可执行文件（禁止上传）
+*.exe
+*.pck
+*.x86_64
+*.app
+*.apk
+*.ipa
+
+# 编辑器配置
+.editorconfig
+
+# 临时文件
+*.tmp
+*.import
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 本地配置
+.claude/

@@ -1,0 +1,142 @@
+[gd_scene load_steps=2 format=3 uid="uid://title_scene_001"]
+
+[ext_resource type="Script" path="res://scenes/title.gd" id="1_title"]
+
+[node name="Title" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.05, 0.05, 0.10, 1)
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -250.0
+offset_right = 220.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "⚔ 纯粹数值 ⚔"
+horizontal_alignment = 1
+
+[node name="SubLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.6, 0.6, 0.8, 1)
+text = "数值挂机游戏  10张地图 · 100种怪物"
+horizontal_alignment = 1
+
+[node name="HSep" type="HSeparator" parent="VBox"]
+layout_mode = 2
+
+[node name="BtnBox" type="VBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StartBtn" type="Button" parent="VBox/BtnBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 52)
+theme_override_font_sizes/font_size = 22
+text = "▶  开始游戏"
+
+[node name="HelpBtn" type="Button" parent="VBox/BtnBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 52)
+theme_override_font_sizes/font_size = 22
+text = "?  游戏说明"
+
+[node name="QuitBtn" type="Button" parent="VBox/BtnBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(240, 52)
+theme_override_font_sizes/font_size = 22
+text = "✕  退出游戏"
+
+[node name="HSep2" type="HSeparator" parent="VBox"]
+layout_mode = 2
+
+[node name="HistoryBox" type="VBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HistoryTitle" type="Label" parent="VBox/HistoryBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+text = "📜 历史记录"
+horizontal_alignment = 1
+
+[node name="HistoryRTL" type="RichTextLabel" parent="VBox/HistoryBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 120)
+bbcode_enabled = true
+fit_content = false
+scroll_active = true
+
+[node name="VersionLabel" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.4, 0.4, 0.5, 1)
+text = "v0.3  柳镇 → 终端出口 → ∞无尽长阶"
+horizontal_alignment = 1
+
+[node name="HelpOverlay" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="HelpOverlay"]
+layout_mode = 2
+color = Color(0.05, 0.05, 0.10, 0.95)
+
+[node name="Center" type="CenterContainer" parent="HelpOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBox" type="VBoxContainer" parent="HelpOverlay/Center"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="HelpOverlay/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "游戏说明"
+horizontal_alignment = 1
+
+[node name="Content" type="RichTextLabel" parent="HelpOverlay/Center/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(800, 500)
+bbcode_enabled = true
+scroll_active = true
+
+[node name="CloseBtn" type="Button" parent="HelpOverlay/Center/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 40)
+text = "关闭"
+horizontal_alignment = 1
